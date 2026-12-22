@@ -11,7 +11,7 @@ live in separate inboxes and spreadsheets.
 **Input → output:** English buyer message + product / cost records → reviewed
 requirements, a traceable quotation and a prioritized next action.
 
-[Live demo](https://b2b-export-sales-intelligence-qtonipxh5e4bwnfst2a5zj.streamlit.app/) ·
+[Live demo](https://b2b-export-sales-intelligence-qtonipxh5e4bwnfst2a5zj.streamlit.app/) (free hosting, may take about a minute to wake up) ·
 [Colab walkthrough](https://colab.research.google.com/github/hql7-luo/b2b-export-sales-intelligence/blob/main/notebooks/export_sales_intelligence_demo.ipynb) ·
 [Local setup](#installation)
 
