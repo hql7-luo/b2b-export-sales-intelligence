@@ -13,6 +13,22 @@ PAGE_FILES = [
 ]
 
 
+@pytest.fixture
+def rerun_from_app_entry(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Start every rerun from app.py, as the browser does.
+
+    Since Streamlit 1.67, AppTest reruns the page file directly when a pages/
+    folder sits next to app.py, so the language switch in app.py is skipped.
+    """
+    run = AppTest._run
+
+    def run_from_entry(self, *args, **kwargs):
+        self._finished_page_script_hash = ""
+        return run(self, *args, **kwargs)
+
+    monkeypatch.setattr(AppTest, "_run", run_from_entry)
+
+
 @pytest.mark.smoke
 @pytest.mark.parametrize("page_file", PAGE_FILES, ids=lambda path: path.stem)
 def test_streamlit_page_starts_without_exceptions(page_file: Path) -> None:
@@ -32,6 +48,7 @@ def test_streamlit_page_starts_in_chinese(page_file: Path) -> None:
 
 
 @pytest.mark.smoke
+@pytest.mark.usefixtures("rerun_from_app_entry")
 def test_language_switch_changes_copy_without_losing_inquiry_context() -> None:
     app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=20)
 
@@ -71,6 +88,7 @@ def test_language_switch_changes_copy_without_losing_inquiry_context() -> None:
 
 
 @pytest.mark.smoke
+@pytest.mark.usefixtures("rerun_from_app_entry")
 def test_analyzed_inquiry_and_edited_reply_survive_language_switch() -> None:
     app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=20)
 
